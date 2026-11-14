@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: ubuntupay-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ubuntupay
+      POSTGRES_PASSWORD: ubuntupay
+      POSTGRES_DB: ubuntupay
+    ports:
+      - '5432:5432'
+    volumes:
+      - ubuntupay-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ubuntupay -d ubuntupay']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  ubuntupay-pgdata:

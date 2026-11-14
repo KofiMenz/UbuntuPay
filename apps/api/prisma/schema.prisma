@@ -1,0 +1,397 @@
+// UbuntuPay data model. All monetary values are integer pesewas.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  USER
+  SUPPORT
+  FINANCE
+  ADMIN
+  SUPER_ADMIN
+}
+
+enum UserStatus {
+  ACTIVE
+  SUSPENDED
+}
+
+enum Network {
+  MTN
+  TELECEL
+  AT
+}
+
+enum MessageStatus {
+  DRAFT
+  AWAITING_PAYMENT
+  PAYMENT_CONFIRMED
+  PROCESSING
+  SENT
+  DELIVERED
+  FAILED
+  REFUNDED
+}
+
+enum DeliveryStatus {
+  PENDING
+  PAYMENT_CONFIRMED
+  PROCESSING
+  SENT
+  DELIVERED
+  FAILED
+}
+
+enum TransactionStatus {
+  INITIALIZED
+  PENDING
+  SUCCESS
+  FAILED
+  REFUNDED
+  PARTIALLY_REFUNDED
+}
+
+enum RefundStatus {
+  REQUESTED
+  APPROVED
+  PROCESSING
+  COMPLETED
+  REJECTED
+  FAILED
+}
+
+enum TicketStatus {
+  OPEN
+  PENDING
+  RESOLVED
+  CLOSED
+}
+
+enum TicketPriority {
+  LOW
+  NORMAL
+  HIGH
+  URGENT
+}
+
+enum TicketAuthorRole {
+  USER
+  SUPPORT
+  SYSTEM
+}
+
+enum DeliverySource {
+  SYSTEM
+  PAYSTACK
+  SMS
+  ADMIN
+  SIMULATION
+}
+
+model User {
+  id                 String             @id @default(cuid())
+  email              String             @unique
+  phone              String?            @unique
+  fullName           String
+  passwordHash       String
+  avatarUrl          String?
+  role               Role               @default(USER)
+  status             UserStatus         @default(ACTIVE)
+  verified           Boolean            @default(false)
+  lastLoginAt        DateTime?
+  createdAt          DateTime           @default(now())
+  updatedAt          DateTime           @updatedAt
+  refreshTokens      RefreshToken[]
+  recipients         Recipient[]
+  messages           Message[]
+  transactions       Transaction[]
+  notifications      Notification[]
+  deviceTokens       DeviceToken[]
+  tickets            SupportTicket[]    @relation("TicketRequester")
+  assignedTickets    SupportTicket[]    @relation("TicketAssignee")
+  ticketMessages     TicketMessage[]    @relation("TicketMessageAuthor")
+  auditLogs          AuditLog[]
+  refundsRequested   Refund[]           @relation("RefundRequester")
+  refundsReviewed    Refund[]           @relation("RefundReviewer")
+
+  @@index([role, status])
+}
+
+model RefreshToken {
+  id        String    @id @default(cuid())
+  userId    String
+  tokenHash String    @unique
+  expiresAt DateTime
+  revokedAt DateTime?
+  createdAt DateTime  @default(now())
+  user      User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+  @@index([expiresAt])
+}
+
+model Collection {
+  id          String     @id @default(cuid())
+  slug        String     @unique
+  name        String
+  tagline     String
+  description String
+  colorHex    String
+  accentHex   String
+  sortOrder   Int        @default(0)
+  isActive    Boolean    @default(true)
+  templates   Template[]
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+
+  @@index([isActive, sortOrder])
+}
+
+model Template {
+  id           String     @id @default(cuid())
+  slug         String     @unique
+  collectionId String
+  title        String
+  subtitle     String
+  category     String
+  body         String
+  coverImageUrl String?
+  isPremium    Boolean    @default(false)
+  isFeatured   Boolean    @default(false)
+  isActive     Boolean    @default(true)
+  collection   Collection @relation(fields: [collectionId], references: [id], onDelete: Cascade)
+  messages     Message[]
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+
+  @@index([collectionId, isActive])
+  @@index([isFeatured, isActive])
+}
+
+model Recipient {
+  id           String   @id @default(cuid())
+  userId       String
+  fullName     String
+  phone        String
+  network      Network
+  email        String?
+  relationship String?
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+  user         User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([userId, phone])
+  @@index([userId])
+}
+
+model Message {
+  id                 String          @id @default(cuid())
+  reference          String          @unique
+  userId             String
+  templateId         String?
+  recipientFullName  String
+  recipientPhone     String
+  recipientNetwork   Network
+  recipientEmail     String?
+  subject            String
+  body               String
+  renderedBody       String?
+  media              Json?
+  giftAmountPesewas  Int
+  status             MessageStatus   @default(DRAFT)
+  deliveryStatus     DeliveryStatus  @default(PENDING)
+  isSimulated        Boolean         @default(true)
+  deliveryReference  String?         @unique
+  providerMessageId  String?
+  failureReason      String?
+  paidAt             DateTime?
+  sentAt             DateTime?
+  deliveredAt        DateTime?
+  refundedAt         DateTime?
+  createdAt          DateTime        @default(now())
+  updatedAt          DateTime        @updatedAt
+  user               User            @relation(fields: [userId], references: [id])
+  template           Template?       @relation(fields: [templateId], references: [id], onDelete: SetNull)
+  transactions       Transaction[]
+  deliveryEvents     DeliveryEvent[]
+  notifications      Notification[]
+
+  @@index([userId, createdAt])
+  @@index([status])
+  @@index([userId, status])
+}
+
+model Transaction {
+  id                     String            @id @default(cuid())
+  reference              String            @unique
+  userId                 String
+  messageId              String
+  status                 TransactionStatus @default(INITIALIZED)
+  giftAmountPesewas      Int
+  commissionPesewas      Int
+  processingFeePesewas   Int
+  totalChargedPesewas    Int
+  netAmountPesewas       Int
+  commissionBps          Int
+  processingBps          Int
+  currency               String            @default("GHS")
+  network                Network?
+  phone                  String?
+  email                  String?
+  provider               String            @default("paystack")
+  providerReference      String?
+  accessCode             String?
+  authorizationUrl       String?
+  simulationTokenHash    String?
+  isSimulated            Boolean           @default(true)
+  failureReason          String?
+  providerPayload        Json?
+  paidAt                 DateTime?
+  createdAt              DateTime          @default(now())
+  updatedAt              DateTime          @updatedAt
+  user                   User              @relation(fields: [userId], references: [id])
+  message                Message           @relation(fields: [messageId], references: [id])
+  refunds                Refund[]
+
+  @@index([userId, createdAt])
+  @@index([messageId])
+  @@index([status])
+}
+
+model Refund {
+  id                String       @id @default(cuid())
+  transactionId     String
+  amountPesewas     Int
+  reason            String
+  status            RefundStatus @default(REQUESTED)
+  providerReference String?
+  requestedById     String?
+  reviewedById      String?
+  completedAt       DateTime?
+  createdAt         DateTime     @default(now())
+  updatedAt         DateTime     @updatedAt
+  transaction       Transaction  @relation(fields: [transactionId], references: [id])
+  requestedBy       User?        @relation("RefundRequester", fields: [requestedById], references: [id])
+  reviewedBy        User?        @relation("RefundReviewer", fields: [reviewedById], references: [id])
+
+  @@index([status, createdAt])
+}
+
+model DeliveryEvent {
+  id        String         @id @default(cuid())
+  messageId String
+  status    DeliveryStatus
+  note      String
+  source    DeliverySource @default(SYSTEM)
+  metadata  Json?
+  createdAt DateTime       @default(now())
+  message   Message        @relation(fields: [messageId], references: [id], onDelete: Cascade)
+
+  @@index([messageId, createdAt])
+}
+
+model Notification {
+  id            String    @id @default(cuid())
+  userId        String
+  type          String
+  title         String
+  body          String
+  messageId     String?
+  transactionId String?
+  readAt        DateTime?
+  createdAt     DateTime  @default(now())
+  user          User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  message       Message?  @relation(fields: [messageId], references: [id], onDelete: SetNull)
+
+  @@index([userId, createdAt])
+  @@index([userId, readAt])
+}
+
+model DeviceToken {
+  id        String   @id @default(cuid())
+  userId    String
+  token     String   @unique
+  platform  String
+  lastSeenAt DateTime @default(now())
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model SupportTicket {
+  id           String          @id @default(cuid())
+  reference    String          @unique
+  userId       String
+  subject      String
+  category     String
+  status       TicketStatus    @default(OPEN)
+  priority     TicketPriority  @default(NORMAL)
+  assignedToId String?
+  closedAt     DateTime?
+  createdAt    DateTime        @default(now())
+  updatedAt    DateTime        @updatedAt
+  user         User            @relation("TicketRequester", fields: [userId], references: [id])
+  assignedTo   User?           @relation("TicketAssignee", fields: [assignedToId], references: [id], onDelete: SetNull)
+  messages     TicketMessage[]
+
+  @@index([status, createdAt])
+  @@index([userId, createdAt])
+}
+
+model TicketMessage {
+  id         String           @id @default(cuid())
+  ticketId   String
+  authorId   String?
+  authorRole TicketAuthorRole
+  body       String
+  createdAt  DateTime         @default(now())
+  ticket     SupportTicket    @relation(fields: [ticketId], references: [id], onDelete: Cascade)
+  author     User?            @relation("TicketMessageAuthor", fields: [authorId], references: [id], onDelete: SetNull)
+
+  @@index([ticketId, createdAt])
+}
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  actorId    String?
+  action     String
+  entityType String
+  entityId   String?
+  metadata   Json?
+  ipAddress  String?
+  createdAt  DateTime @default(now())
+  actor      User?    @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([entityType, createdAt])
+  @@index([actorId, createdAt])
+}
+
+model WebhookEvent {
+  id          String    @id @default(cuid())
+  provider    String
+  eventId     String
+  eventType   String?
+  payload     Json?
+  processedAt DateTime?
+  createdAt   DateTime  @default(now())
+
+  @@unique([provider, eventId])
+  @@index([provider, createdAt])
+}
+
+model PlatformSetting {
+  id                 String   @id @default("singleton")
+  commissionBps      Int      @default(1000)
+  processingBps      Int      @default(195)
+  minGiftPesewas     Int      @default(1000)
+  maxGiftPesewas     Int      @default(100000)
+  supportEmail       String   @default("support@ubuntupay.com")
+  supportPhone       String   @default("+233 30 000 0000")
+  updatedAt          DateTime @updatedAt
+}

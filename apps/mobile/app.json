@@ -1,0 +1,96 @@
+{
+  "expo": {
+    "name": "UbuntuPay",
+    "slug": "ubuntupay",
+    "version": "1.0.0",
+    "scheme": "ubuntupay",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "image": "./assets/splash-icon.png",
+      "imageWidth": 220,
+      "resizeMode": "contain",
+      "backgroundColor": "#2A0756"
+    },
+    "ios": {
+      "supportsTablet": true,
+      "bundleIdentifier": "com.mindseye.ubuntupay",
+      "buildNumber": "1",
+      "config": {
+        "usesNonExemptEncryption": false
+      },
+      "infoPlist": {
+        "NSPhotoLibraryUsageDescription": "UbuntuPay needs access to your photos so you can attach a meaningful picture to your message.",
+        "NSCameraUsageDescription": "UbuntuPay needs camera access so you can capture a photo or short video for your message.",
+        "NSMicrophoneUsageDescription": "UbuntuPay needs microphone access when you record a short video greeting.",
+        "NSAppTransportSecurity": {
+          "NSAllowsArbitraryLoads": true
+        }
+      }
+    },
+    "android": {
+      "package": "com.mindseye.ubuntupay",
+      "versionCode": 1,
+      "predictiveBackGestureEnabled": false,
+      "adaptiveIcon": {
+        "backgroundColor": "#4B0C91",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "web": {
+      "bundler": "metro",
+      "output": "single",
+      "favicon": "./assets/favicon.png",
+      "name": "UbuntuPay",
+      "shortName": "UbuntuPay",
+      "themeColor": "#4B0C91",
+      "backgroundColor": "#2A0756"
+    },
+    "plugins": [
+      "expo-router",
+      "expo-image",
+      "expo-video",
+      "expo-secure-store",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/splash-icon.png",
+          "imageWidth": 220,
+          "resizeMode": "contain",
+          "backgroundColor": "#2A0756",
+          "dark": {
+            "backgroundColor": "#2A0756"
+          }
+        }
+      ],
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "UbuntuPay needs access to your photos so you can attach a meaningful picture to your message.",
+          "cameraPermission": "UbuntuPay needs camera access so you can capture a photo or short video for your message.",
+          "microphonePermission": "UbuntuPay needs microphone access when you record a short video greeting."
+        }
+      ],
+      "expo-web-browser",
+      "expo-font",
+      [
+        "expo-build-properties",
+        {
+          "android": {
+            "usesCleartextTraffic": true
+          }
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": false
+    },
+    "extra": {
+      "apiUrl": ""
+    }
+  }
+}

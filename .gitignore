@@ -1,0 +1,35 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+build/
+web-build/
+.expo/
+.expo-shared/
+.export-check/
+coverage/
+*.tsbuildinfo
+
+# local env (never commit secrets)
+.env
+.env.*
+!.env.example
+!.env.*.example
+
+# runtime data
+apps/api/uploads/
+*.log
+
+# native signing material
+*.jks
+*.keystore
+*.p8
+*.p12
+*.key
+*.pem
+*.mobileprovision
+
+# OS
+.DS_Store
+Thumbs.db

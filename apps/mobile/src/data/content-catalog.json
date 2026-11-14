@@ -1,0 +1,259 @@
+{
+  "collections": [
+    {
+      "slug": "gold",
+      "name": "Gold",
+      "tagline": "Celebrate life's finest moments",
+      "description": "Birthdays, anniversaries, weddings and premium celebrations, wrapped in warmth and gold.",
+      "colorHex": "#F6B900",
+      "accentHex": "#FFF1BF",
+      "sortOrder": 1,
+      "templates": [
+        {
+          "slug": "gold-birthday-radiance",
+          "title": "A Golden Birthday",
+          "subtitle": "For a day as radiant as you",
+          "category": "Birthday",
+          "isPremium": false,
+          "body": "Happy birthday, {name}.\n\nToday the world gets to celebrate the gift of you — your laughter, your kindness, and the light you bring into every room. May this new year open doors you never knew existed, and may you walk through them with the same grace that makes everyone around you feel at home.\n\nWith love and the warmest wishes,\n{sender}"
+        },
+        {
+          "slug": "gold-anniversary-everlasting",
+          "title": "Everlasting",
+          "subtitle": "A love that grows more beautiful",
+          "category": "Anniversary",
+          "isPremium": true,
+          "body": "Happy anniversary, {name}.\n\nSome love stories are written in grand gestures. Yours is written in the quiet, faithful everyday — in shared laughter, in promises kept, in the way you still choose each other. {years} years later, that story is still the most beautiful one I know.\n\nHere's to many more chapters.\n{sender}"
+        },
+        {
+          "slug": "gold-wedding-two-hearts",
+          "title": "Two Hearts, One Journey",
+          "subtitle": "For the beginning of forever",
+          "category": "Wedding",
+          "isPremium": true,
+          "body": "Dear {name},\n\nCongratulations on your wedding day. Today you begin a journey that is both an adventure and a homecoming. May your marriage be filled with patience in the hard seasons, delight in the ordinary days, and a love that keeps growing deeper with every year.\n\nMay your home always be a place of peace, laughter and welcome.\n\nWith joy,\n{sender}"
+        },
+        {
+          "slug": "gold-promotion-milestone",
+          "title": "A New Milestone",
+          "subtitle": "For a promotion worth celebrating",
+          "category": "Career",
+          "isPremium": false,
+          "body": "Congratulations, {name}.\n\nThis promotion is not luck. It is the harvest of your discipline, your quiet consistency and the excellence you bring even when no one is watching. I am so proud to witness this moment.\n\nMay this new role bring you purpose, influence and the resources to do even greater things.\n\nCelebrating you,\n{sender}"
+        },
+        {
+          "slug": "gold-new-home-blessing",
+          "title": "A Home Full of Light",
+          "subtitle": "Housewarming blessings",
+          "category": "New Home",
+          "isPremium": false,
+          "body": "Dear {name},\n\nCongratulations on your new home. Beyond the walls and the keys, may this place become a sanctuary — full of good food, honest conversation, restful nights and people who love you.\n\nMay every person who walks through your door feel the peace inside it.\n\nWarmest wishes,\n{sender}"
+        }
+      ]
+    },
+    {
+      "slug": "silver",
+      "name": "Silver",
+      "tagline": "Gratitude, beautifully expressed",
+      "description": "Appreciation, gratitude, friendship and recognition for the people who quietly shape our lives.",
+      "colorHex": "#C0C0C0",
+      "accentHex": "#F2F2F5",
+      "sortOrder": 2,
+      "templates": [
+        {
+          "slug": "silver-thank-you-heart",
+          "title": "From the Bottom of My Heart",
+          "subtitle": "A thank you that means it",
+          "category": "Thank You",
+          "isPremium": false,
+          "body": "Dear {name},\n\nI don't think you realise how much your kindness carried me. You showed up without being asked, gave without keeping score, and made a difficult season feel lighter. Thank you — not just for what you did, but for who you are.\n\nI hope life returns to you every good thing you have given.\n\nWith deep gratitude,\n{sender}"
+        },
+        {
+          "slug": "silver-appreciation-quiet-giant",
+          "title": "The Quiet Giant",
+          "subtitle": "Recognising someone extraordinary",
+          "category": "Recognition",
+          "isPremium": true,
+          "body": "Dear {name},\n\nSome people make noise. You make a difference. Your consistency, your integrity and the care you put into every detail have not gone unnoticed. You raise the standard simply by being present.\n\nThank you for the excellence you bring. It inspires more people than you know.\n\nWith respect and admiration,\n{sender}"
+        },
+        {
+          "slug": "silver-friendship-anchor",
+          "title": "My Anchor",
+          "subtitle": "For a friendship that holds",
+          "category": "Friendship",
+          "isPremium": false,
+          "body": "{name},\n\nThere are friends for seasons and friends for life. You are the rare kind that stays — through distance, through silence, through the versions of me that were still becoming. Thank you for choosing this friendship again and again.\n\nNo matter how far life takes us, you will always have a home in me.\n\nAlways,\n{sender}"
+        },
+        {
+          "slug": "silver-gratitude-mentor",
+          "title": "Because You Believed",
+          "subtitle": "For a mentor who saw first",
+          "category": "Gratitude",
+          "isPremium": false,
+          "body": "Dear {name},\n\nYou believed in me before I had evidence to offer. You corrected me with kindness, pushed me with patience, and opened doors I did not even know existed. Whatever I become, your fingerprints will be part of the story.\n\nThank you for investing in me.\n\nWith gratitude,\n{sender}"
+        },
+        {
+          "slug": "silver-farewell-legacy",
+          "title": "A Beautiful Legacy",
+          "subtitle": "Farewell with appreciation",
+          "category": "Farewell",
+          "isPremium": false,
+          "body": "Dear {name},\n\nAs you move on to your next chapter, I want you to know that your presence here mattered. You brought warmth, competence and a humanity that made the hard days easier. You will be missed far more than a farewell card can say.\n\nGo well. The next room is lucky to have you.\n\nWith appreciation,\n{sender}"
+        }
+      ]
+    },
+    {
+      "slug": "blue",
+      "name": "Blue",
+      "tagline": "For the courage to keep going",
+      "description": "Encouragement, achievements and congratulations for every brave step forward.",
+      "colorHex": "#1769E8",
+      "accentHex": "#DDEAFF",
+      "sortOrder": 3,
+      "templates": [
+        {
+          "slug": "blue-you-are-not-alone",
+          "title": "You Are Not Alone",
+          "subtitle": "Strength for a hard season",
+          "category": "Encouragement",
+          "isPremium": false,
+          "body": "Dear {name},\n\nI know this season has been heavy. I see the effort it takes to keep showing up, even when the results are slow to arrive. Please hear this: you are not failing. You are growing.\n\nTake one step at a time. Rest when you need to. And remember that you do not have to carry this alone — I am here.\n\nBelieving in you,\n{sender}"
+        },
+        {
+          "slug": "blue-congratulations-excellence",
+          "title": "Excellence Rewarded",
+          "subtitle": "Congratulations on a win well earned",
+          "category": "Congratulations",
+          "isPremium": false,
+          "body": "Congratulations, {name}.\n\nSuccess looks glamorous from the outside, but I have seen the long hours, the sacrifices and the faith it took to get here. This achievement is yours — own it fully.\n\nMay this be the first of many doors that open for you.\n\nSo proud of you,\n{sender}"
+        },
+        {
+          "slug": "blue-graduation-future",
+          "title": "The Future Is Yours",
+          "subtitle": "Graduation congratulations",
+          "category": "Graduation",
+          "isPremium": true,
+          "body": "Dear {name},\n\nYou did it. Behind this certificate are the late nights, the doubts, the discipline and the courage to finish what you started. Today, the world sees the result — but the character you built along the way is the real achievement.\n\nGo into the future with confidence. You have already proven what you can do.\n\nWith pride,\n{sender}"
+        },
+        {
+          "slug": "blue-keep-going-believe",
+          "title": "Do Not Give Up Now",
+          "subtitle": "A push for the final stretch",
+          "category": "Encouragement",
+          "isPremium": false,
+          "body": "{name},\n\nYou are closer than you think. The moments when progress feels invisible are often the moments when it is happening most. Keep your eyes on why you started, not on how tired you feel.\n\nYou have survived every hard day so far. You will survive this one too — and you will be stronger on the other side.\n\nCheering you on,\n{sender}"
+        },
+        {
+          "slug": "blue-exam-success",
+          "title": "Brilliant Results",
+          "subtitle": "For exam success",
+          "category": "Achievement",
+          "isPremium": false,
+          "body": "Dear {name},\n\nCongratulations on your results. This is what discipline looks like when it finally gets its reward. I hope you take a moment to feel genuinely proud of yourself — you have earned it.\n\nMay this open the next door beautifully.\n\nWell done,\n{sender}"
+        }
+      ]
+    },
+    {
+      "slug": "yellow",
+      "name": "Yellow",
+      "tagline": "Small gestures, bright days",
+      "description": "Happiness, everyday kindness and positive wishes that make ordinary days feel special.",
+      "colorHex": "#FFD21F",
+      "accentHex": "#FFF7CC",
+      "sortOrder": 4,
+      "templates": [
+        {
+          "slug": "yellow-sunshine",
+          "title": "You Make Life Brighter",
+          "subtitle": "A little sunshine for your day",
+          "category": "Kindness",
+          "isPremium": false,
+          "body": "Hey {name},\n\nNo special occasion — I just wanted you to know that you make life brighter. Your laugh, your good heart, the way you show up for people. The world is softer because you are in it.\n\nHave a beautiful day.\n\nWith warmth,\n{sender}"
+        },
+        {
+          "slug": "yellow-good-luck",
+          "title": "Good Things Are Coming",
+          "subtitle": "A little luck for what is ahead",
+          "category": "Good Luck",
+          "isPremium": false,
+          "body": "Dear {name},\n\nA little bird told me something good is about to happen for you. So here is my wish: may favour find you, may the right people say yes, and may every small step lead somewhere wonderful.\n\nGo and shine.\n\nRooting for you,\n{sender}"
+        },
+        {
+          "slug": "yellow-thinking-of-you",
+          "title": "Just Because",
+          "subtitle": "A smile across the distance",
+          "category": "Thinking of You",
+          "isPremium": false,
+          "body": "{name},\n\nI thought of you today and smiled. That is all. You crossed my mind, and I wanted you to know that somewhere in the world, someone is grateful that you exist.\n\nI hope today treats you gently.\n\nAlways,\n{sender}"
+        },
+        {
+          "slug": "yellow-new-beginning",
+          "title": "A Fresh Start",
+          "subtitle": "Wishes for a new beginning",
+          "category": "Positive Wishes",
+          "isPremium": false,
+          "body": "Dear {name},\n\nEvery beginning is a promise. May this new chapter bring you clarity, good health, brave decisions and people who celebrate your growth. May you be patient with yourself while beautiful things take root.\n\nThe best is still ahead.\n\nWith hope,\n{sender}"
+        },
+        {
+          "slug": "yellow-get-well",
+          "title": "Gentle Healing",
+          "subtitle": "Get well soon",
+          "category": "Wellbeing",
+          "isPremium": false,
+          "body": "Dear {name},\n\nTake your time and rest well. The world can wait; your healing cannot. Drink water, sleep deeply, and let people care for you without apology.\n\nSending you strength, calm and a little sunshine for each day.\n\nWarmly,\n{sender}"
+        }
+      ]
+    },
+    {
+      "slug": "miscellaneous",
+      "name": "Miscellaneous",
+      "tagline": "For every moment words matter",
+      "description": "Condolences, apologies, sympathy, love and support — the words that hold us together in life's most tender moments.",
+      "colorHex": "#7B5C97",
+      "accentHex": "#EFE8F6",
+      "sortOrder": 5,
+      "templates": [
+        {
+          "slug": "misc-condolence-holding-you",
+          "title": "Holding You in Love",
+          "subtitle": "With deepest sympathy",
+          "category": "Condolence",
+          "isPremium": true,
+          "body": "Dear {name},\n\nThere are no words that can make this easier, so I will not pretend to have them. I only want you to know that you are held in love — in prayer, in thought, and in the quiet presence of people who care.\n\nMay you find strength for each day, and peace in the memories that will always remain.\n\nWith deepest sympathy,\n{sender}"
+        },
+        {
+          "slug": "misc-apology-from-heart",
+          "title": "A Sincere Apology",
+          "subtitle": "I am sorry, from the heart",
+          "category": "Apology",
+          "isPremium": false,
+          "body": "{name},\n\nI have taken time to sit with what happened, and I want to say a real apology. I was wrong, and I am sorry for the hurt my words and actions caused. You deserve better from me.\n\nI am not asking you to rush your healing. I only ask for the chance to make things right, patiently and consistently.\n\nWith sincerity,\n{sender}"
+        },
+        {
+          "slug": "misc-sympathy-strength",
+          "title": "Strength for Today",
+          "subtitle": "Walking with you through grief",
+          "category": "Sympathy",
+          "isPremium": false,
+          "body": "Dear {name},\n\nGrief is love with nowhere to go. Be gentle with yourself as you carry it. You do not have to be strong every day, and you do not have to walk this road alone. I am here for the quiet moments, the tears, the memories and the silence.\n\nThinking of you and your family.\n\nWith love,\n{sender}"
+        },
+        {
+          "slug": "misc-love-always",
+          "title": "You Are My Favourite",
+          "subtitle": "A love note, just because",
+          "category": "Love",
+          "isPremium": false,
+          "body": "My love,\n\nIn a world full of noise, you are my favourite quiet. Thank you for the way you love me — patiently, honestly, and with your whole heart. Every day with you feels like a place I want to stay.\n\nI choose you. Today, tomorrow, and all the ordinary days in between.\n\nForever yours,\n{sender}"
+        },
+        {
+          "slug": "misc-support-i-see-you",
+          "title": "I See You",
+          "subtitle": "Support for someone carrying a lot",
+          "category": "Support",
+          "isPremium": false,
+          "body": "Dear {name},\n\nI want you to know that I see how much you are carrying. You make it look easy, but I know it is not. Please remember that you are allowed to pause, to ask for help, and to put things down.\n\nYou are doing better than you think. I am proud of you, and I am here.\n\nWith care,\n{sender}"
+        }
+      ]
+    }
+  ]
+}
