@@ -30,6 +30,10 @@ apps/api/uploads/
 *.pem
 *.mobileprovision
 
+# store submission credentials
+google-play-service-account*.json
+*-service-account.json
+
 # OS
 .DS_Store
 Thumbs.db

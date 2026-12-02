@@ -71,6 +71,17 @@ export const COLLECTIONS: CollectionMeta[] = [
     icon: 'heart-outline',
     monogram: 'M',
   },
+  {
+    slug: 'inspiration',
+    name: 'Inspiration',
+    tagline: 'Faith, courage and words of light',
+    description: 'Motivational encouragement and scripture-based messages for strength, hope and new beginnings.',
+    colorHex: '#0A2C63',
+    accentHex: '#FFF1BF',
+    sortOrder: 6,
+    icon: 'book-outline',
+    monogram: 'I',
+  },
 ];
 
 export const collectionBySlug = (slug: string | undefined): CollectionMeta =>

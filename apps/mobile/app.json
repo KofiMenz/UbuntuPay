@@ -17,10 +17,7 @@
       "infoPlist": {
         "NSPhotoLibraryUsageDescription": "UbuntuPay needs access to your photos so you can attach a meaningful picture to your message.",
         "NSCameraUsageDescription": "UbuntuPay needs camera access so you can capture a photo or short video for your message.",
-        "NSMicrophoneUsageDescription": "UbuntuPay needs microphone access when you record a short video greeting.",
-        "NSAppTransportSecurity": {
-          "NSAllowsArbitraryLoads": true
-        }
+        "NSMicrophoneUsageDescription": "UbuntuPay needs microphone access when you record a short video greeting."
       }
     },
     "android": {
@@ -69,21 +66,10 @@
         }
       ],
       "expo-web-browser",
-      "expo-font",
-      [
-        "expo-build-properties",
-        {
-          "android": {
-            "usesCleartextTraffic": true
-          }
-        }
-      ]
+      "expo-font"
     ],
     "experiments": {
       "typedRoutes": false
-    },
-    "extra": {
-      "apiUrl": ""
     }
   }
 }

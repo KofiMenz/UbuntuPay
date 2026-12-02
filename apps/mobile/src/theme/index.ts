@@ -43,8 +43,8 @@ export const fonts = {
   semibold: 'Inter_600SemiBold',
   bold: 'Inter_700Bold',
   extrabold: 'Inter_800ExtraBold',
-  display: 'DMSerifDisplay_400Regular',
-  displaySemi: 'DMSerifDisplay_400Regular',
+  display: 'Inter_700Bold',
+  displaySemi: 'Inter_600SemiBold',
 } as const;
 
 export const spacing = {
@@ -94,6 +94,7 @@ export const collectionGradients: Record<string, GradientColors> = {
   blue: ['#061B3D', '#0B3E8F', '#1769E8'] as GradientColors,
   yellow: ['#3B2A00', '#B88700', '#FFD21F'] as GradientColors,
   miscellaneous: ['#1E0E2E', '#4A2A5E', '#7B5C97'] as GradientColors,
+  inspiration: ['#0A2C63', '#2A0756', '#6C16B8'] as GradientColors,
 };
 
 export const typography = {

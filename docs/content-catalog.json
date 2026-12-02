@@ -254,6 +254,65 @@
           "body": "Dear {name},\n\nI want you to know that I see how much you are carrying. You make it look easy, but I know it is not. Please remember that you are allowed to pause, to ask for help, and to put things down.\n\nYou are doing better than you think. I am proud of you, and I am here.\n\nWith care,\n{sender}"
         }
       ]
+    },
+    {
+      "slug": "inspiration",
+      "name": "Inspiration",
+      "tagline": "Faith, courage and words of light",
+      "description": "Motivational encouragement and scripture-based messages for strength, hope and new beginnings.",
+      "colorHex": "#0A2C63",
+      "accentHex": "#FFF1BF",
+      "sortOrder": 6,
+      "templates": [
+        {
+          "slug": "inspire-wings-like-eagles",
+          "title": "Wings Like Eagles",
+          "subtitle": "For a season of waiting",
+          "category": "Encouragement",
+          "isPremium": false,
+          "body": "{name},\n\nEven the strongest among us grow tired, but you were never meant to carry everything alone. Be still for a moment, breathe, and let your strength be renewed.\n\n\"But they that wait upon the LORD shall renew their strength; they shall mount up with wings as eagles; they shall run, and not be weary; and they shall walk, and not faint.\" — Isaiah 40:31\n\nRest is not defeat. It is how the eagle learns to rise again. I am cheering for you.\n\nWith hope,\n{sender}"
+        },
+        {
+          "slug": "inspire-lamp-to-my-feet",
+          "title": "A Lamp to My Feet",
+          "subtitle": "Light for the road ahead",
+          "category": "Wellbeing",
+          "isPremium": false,
+          "body": "{name},\n\nWhen the whole path is not clear, you only need enough light for the next step. You do not have to see the end to keep walking in the right direction.\n\n\"Thy word is a lamp unto my feet, and a light unto my path.\" — Psalm 119:105\n\nTrust the small next step. It is enough for today, and today is where your future begins.\n\nWith you on the journey,\n{sender}"
+        },
+        {
+          "slug": "inspire-peace-that-keeps",
+          "title": "Peace That Keeps You",
+          "subtitle": "For an anxious heart",
+          "category": "Wellbeing",
+          "isPremium": false,
+          "body": "{name},\n\nIf your mind has been loud lately, this is your reminder to lay it down. You are allowed to breathe slowly and trust deeply.\n\n\"Be careful for nothing; but in every thing by prayer and supplication with thanksgiving let your requests be made known unto God. And the peace of God, which passeth all understanding, shall keep your hearts and minds through Christ Jesus.\" — Philippians 4:6-7\n\nMay quiet confidence find you today.\n\nPeace be with you,\n{sender}"
+        },
+        {
+          "slug": "inspire-new-mercies",
+          "title": "New Every Morning",
+          "subtitle": "A fresh start, today",
+          "category": "Positive Wishes",
+          "isPremium": false,
+          "body": "{name},\n\nWhatever yesterday took from you, today comes with fresh mercy. You get to begin again — not from where you fell, but from where grace has placed you.\n\n\"It is of the LORD's mercies that we are not consumed, because his compassions fail not. They are new every morning: great is thy faithfulness.\" — Lamentations 3:22-23\n\nYesterday is finished. Today is a gift. Walk in it.\n\nWith fresh hope,\n{sender}"
+        },
+        {
+          "slug": "inspire-be-strong",
+          "title": "Be Strong and Courageous",
+          "subtitle": "For the big step ahead",
+          "category": "Achievement",
+          "isPremium": false,
+          "body": "{name},\n\nCourage is not the absence of fear; it is choosing to move forward with God beside you. Whatever you are facing, you are not walking into it alone.\n\n\"Have not I commanded thee? Be strong and of a good courage; be not afraid, neither be thou dismayed: for the LORD thy God is with thee whithersoever thou goest.\" — Joshua 1:9\n\nTake the step. You are braver than the doubt in your head.\n\nStanding with you,\n{sender}"
+        },
+        {
+          "slug": "inspire-not-behind",
+          "title": "You Are Not Behind",
+          "subtitle": "For when progress feels slow",
+          "category": "Encouragement",
+          "isPremium": false,
+          "body": "{name},\n\nYou are not behind. You are becoming. Every quiet effort, every unseen step, every day you chose to keep going is building something in you that no delay can take away.\n\nComparison is a thief, and your pace is your own. Keep watering your garden; the blooms will come.\n\nI am proud of how far you have come.\n\nWith belief in you,\n{sender}"
+        }
+      ]
     }
   ]
 }

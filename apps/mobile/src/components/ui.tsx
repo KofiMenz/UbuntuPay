@@ -147,17 +147,14 @@ export function Button({
             borderWidth: variant === 'outline' ? 1.5 : variant === 'danger' ? 1 : 0,
             borderColor: variant === 'outline' ? 'rgba(75,12,145,0.35)' : variant === 'danger' ? 'rgba(200,55,74,0.28)' : 'transparent',
           },
-          !isGradient && variant !== 'white' ? { paddingHorizontal: spacing.xl } : null,
+          (!isGradient && variant !== 'white') || (isGradient && !fullWidth) ? { paddingHorizontal: spacing.xl } : null,
           variant === 'primary' ? shadows.gold : variant === 'purple' ? shadows.card : null,
         ]}
       >
         {isGradient ? (
-          <LinearGradient colors={gradientColors} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill}>
-            <View style={styles.buttonInner}>{content}</View>
-          </LinearGradient>
-        ) : (
-          content
-        )}
+          <LinearGradient colors={gradientColors} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
+        ) : null}
+        {content}
       </View>
     </PressableScale>
   );
@@ -372,7 +369,7 @@ const styles = StyleSheet.create({
   badgeDot: { width: 5, height: 5, borderRadius: 3, marginRight: 5 },
   badgeText: { fontFamily: 'Inter_600SemiBold', fontSize: 10.5, letterSpacing: 0.15 },
   sectionHeader: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between', marginBottom: spacing.md },
-  sectionTitle: { fontFamily: 'DMSerifDisplay_400Regular', fontSize: 22, letterSpacing: -0.4 },
+  sectionTitle: { fontFamily: 'Inter_700Bold', fontSize: 22, letterSpacing: -0.4 },
   sectionSubtitle: { fontFamily: 'Inter_400Regular', fontSize: 12.5, marginTop: 3 },
   sectionAction: { fontFamily: 'Inter_700Bold', fontSize: 12.5 },
   steps: { flexDirection: 'row', marginBottom: spacing.xl },
@@ -405,13 +402,13 @@ const styles = StyleSheet.create({
     justifyContent: 'center',
     marginBottom: spacing.lg,
   },
-  emptyTitle: { fontFamily: 'DMSerifDisplay_400Regular', fontSize: 21, color: colors.ink, textAlign: 'center' },
+  emptyTitle: { fontFamily: 'Inter_700Bold', fontSize: 21, color: colors.ink, textAlign: 'center' },
   emptyBody: { fontFamily: 'Inter_400Regular', fontSize: 13.5, lineHeight: 21, color: colors.muted, textAlign: 'center', marginTop: 6, maxWidth: 290 },
   infoBanner: { flexDirection: 'row', gap: 10, borderRadius: radii.lg, padding: spacing.md },
   infoTitle: { fontFamily: 'Inter_700Bold', fontSize: 12.5, lineHeight: 17 },
   infoBody: { fontFamily: 'Inter_400Regular', fontSize: 11.5, lineHeight: 17, marginTop: 2, opacity: 0.9 },
   eyebrow: { fontFamily: 'Inter_700Bold', fontSize: 10.5, letterSpacing: 1.6, textTransform: 'uppercase', color: colors.goldDeep, marginBottom: spacing.sm },
-  pageTitle: { fontFamily: 'DMSerifDisplay_400Regular', fontSize: 32, lineHeight: 38, letterSpacing: -0.6, color: colors.ink },
+  pageTitle: { fontFamily: 'Inter_700Bold', fontSize: 32, lineHeight: 38, letterSpacing: -0.6, color: colors.ink },
   pageBody: { fontFamily: 'Inter_400Regular', fontSize: 14, lineHeight: 21, color: colors.muted, marginTop: spacing.sm },
 });
 

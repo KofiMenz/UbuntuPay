@@ -21,8 +21,8 @@ const slides = [
   },
   {
     eyebrow: 'A collection for every moment',
-    title: 'Five moods.\nCountless words.',
-    body: 'Gold celebrations, silver gratitude, blue encouragement, yellow joy, and tender support when words matter most.',
+    title: 'Six moods.\nCountless words.',
+    body: 'Gold celebrations, silver gratitude, blue encouragement, yellow joy, tender support and inspirational words of faith.',
   },
   {
     eyebrow: 'Safe, transparent, tracked',

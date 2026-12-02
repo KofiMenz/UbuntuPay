@@ -1,4 +1,4 @@
-export type CollectionSlug = 'gold' | 'silver' | 'blue' | 'yellow' | 'miscellaneous';
+export type CollectionSlug = 'gold' | 'silver' | 'blue' | 'yellow' | 'miscellaneous' | 'inspiration';
 export type NetworkCode = 'MTN' | 'TELECEL' | 'AT';
 export type MessageStatus =
   | 'DRAFT'

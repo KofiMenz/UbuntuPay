@@ -13,13 +13,19 @@
         "simulator": false
       },
       "env": {
-        "EXPO_PUBLIC_API_URL": "http://192.168.1.102:4000"
+        "EXPO_PUBLIC_API_URL": "https://api.ubuntupay.example"
       }
     },
     "production": {
       "autoIncrement": true,
       "android": {
         "buildType": "app-bundle"
+      },
+      "ios": {
+        "simulator": false
+      },
+      "env": {
+        "EXPO_PUBLIC_API_URL": "https://api.ubuntupay.example"
       }
     }
   },

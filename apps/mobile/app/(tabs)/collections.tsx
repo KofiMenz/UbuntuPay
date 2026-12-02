@@ -18,7 +18,7 @@ export default function Collections() {
         <View style={{ flex: 1 }}>
           <Text style={styles.eyebrow}>The library</Text>
           <Text style={styles.title}>Collections</Text>
-          <Text style={styles.sub}>Five feelings, {templates.length} thoughtfully written templates.</Text>
+          <Text style={styles.sub}>{collections.length} feelings, {templates.length} thoughtfully written templates.</Text>
         </View>
         <IconButton icon="search-outline" onPress={() => router.push('/templates')} accessibilityLabel="Search templates" />
       </View>

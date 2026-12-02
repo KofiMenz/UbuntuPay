@@ -25,12 +25,17 @@ let refreshInFlight: Promise<TokenPair | null> | null = null;
 
 const withoutTrailingSlash = (value: string) => value.replace(/\/+$/, '');
 
+const CONFIG_ERROR_MESSAGE =
+  'UbuntuPay is not configured for production. Set EXPO_PUBLIC_API_URL to the hosted HTTPS API before building.';
+
 function resolveOrigin(): string {
   const configured =
     process.env.EXPO_PUBLIC_API_URL ||
     (Constants.expoConfig?.extra as { apiUrl?: string } | undefined)?.apiUrl ||
     '';
   if (configured.trim()) return withoutTrailingSlash(configured.trim()).replace(/\/api\/v1$/i, '');
+
+  if (!__DEV__) return '';
 
   const hostUri =
     Constants.expoConfig?.hostUri ||
@@ -42,7 +47,27 @@ function resolveOrigin(): string {
 }
 
 export const API_ORIGIN = resolveOrigin();
-export const API_BASE_URL = `${API_ORIGIN}/api/v1`;
+export const API_BASE_URL = API_ORIGIN ? `${API_ORIGIN}/api/v1` : '';
+
+function assertApiConfigured(): void {
+  if (__DEV__) return;
+  let usable = false;
+  try {
+    const url = new URL(API_ORIGIN);
+    const host = url.hostname;
+    const isPrivate =
+      host === 'localhost' ||
+      /^127\./.test(host) ||
+      /^10\./.test(host) ||
+      /^192\.168\./.test(host) ||
+      /^172\.(1[6-9]|2\d|3[01])\./.test(host);
+    const isPlaceholder = /(^|\.)(example|invalid|yourdomain\.com)$/i.test(host);
+    usable = url.protocol === 'https:' && !isPrivate && !isPlaceholder;
+  } catch {
+    usable = false;
+  }
+  if (!usable) throw new ApiError(0, CONFIG_ERROR_MESSAGE, 'CONFIG_ERROR');
+}
 
 export function assetUrl(pathOrUrl: string | undefined | null): string | undefined {
   if (!pathOrUrl) return undefined;
@@ -123,6 +148,7 @@ async function refreshTokens(): Promise<TokenPair | null> {
   refreshInFlight = (async () => {
     const current = await readTokens();
     if (!current?.refreshToken) return null;
+    assertApiConfigured();
     try {
       const response = await fetch(`${API_BASE_URL}/auth/refresh`, {
         method: 'POST',
@@ -148,6 +174,7 @@ async function refreshTokens(): Promise<TokenPair | null> {
 
 async function request<T>(path: string, options: RequestOptions = {}): Promise<Envelope<T>> {
   const { method = 'GET', body, query, auth = true, retry = true } = options;
+  assertApiConfigured();
   const headers: Record<string, string> = { Accept: 'application/json' };
   if (body !== undefined) headers['Content-Type'] = 'application/json';
 
@@ -254,6 +281,7 @@ export async function uploadMedia(asset: {
   const headers: Record<string, string> = { Accept: 'application/json' };
   const tokens = await readTokens();
   if (tokens?.accessToken) headers.Authorization = `Bearer ${tokens.accessToken}`;
+  assertApiConfigured();
 
   let response: Response;
   try {

@@ -30,24 +30,24 @@ export function CollectionCard({
         colors={collectionGradients[collection.slug]}
         start={{ x: 0, y: 0 }}
         end={{ x: 1, y: 1 }}
-        style={[styles.collectionCard, compact ? { height: 164 } : { height: 178 }]}
+        style={[styles.collectionCard, compact ? styles.collectionCardCompact : styles.collectionCardFull]}
       >
         <View pointerEvents="none" style={styles.collectionGlow} />
         <View pointerEvents="none" style={styles.ringLarge} />
         <View pointerEvents="none" style={styles.ringSmall} />
         <View style={styles.collectionTop}>
-          <View style={styles.collectionIcon}>
-            <Ionicons name={collection.icon as never} size={19} color={colors.purpleDeep} />
+          <View style={[styles.collectionIcon, compact ? styles.collectionIconCompact : styles.collectionIconFull]}>
+            <Ionicons name={collection.icon as never} size={compact ? 16 : 18} color={colors.purpleDeep} />
           </View>
           <View style={styles.collectionIndex}>
             <Text style={styles.collectionIndexText}>0{collection.sortOrder}</Text>
           </View>
         </View>
         <View style={{ flex: 1, justifyContent: 'flex-end' }}>
-          <Text style={styles.collectionName}>{collection.name}</Text>
-          <Text style={styles.collectionTagline} numberOfLines={1}>{collection.tagline}</Text>
+          <Text style={[styles.collectionName, compact ? styles.collectionNameCompact : styles.collectionNameFull]}>{collection.name}</Text>
+          <Text style={[styles.collectionTagline, compact ? styles.collectionTaglineCompact : styles.collectionTaglineFull]} numberOfLines={1}>{collection.tagline}</Text>
         </View>
-        <View style={styles.collectionFooter}>
+        <View style={[styles.collectionFooter, compact ? styles.collectionFooterCompact : styles.collectionFooterFull]}>
           <Text style={styles.collectionCount}>{count} templates</Text>
           <View style={styles.collectionArrow}>
             <Ionicons name="arrow-forward" size={15} color={colors.ink} />
@@ -134,6 +134,16 @@ export function MiniTemplate({ template, onPress }: { template: Template; onPres
 const styles = StyleSheet.create({
   collectionOuter: { borderRadius: radii.xl },
   collectionCard: { borderRadius: radii.xl, padding: spacing.lg, overflow: 'hidden', ...shadows.card },
+  collectionCardFull: { height: 162, padding: 16 },
+  collectionIconFull: { width: 34, height: 34, borderRadius: 11 },
+  collectionNameFull: { fontSize: 27 },
+  collectionTaglineFull: { fontSize: 11, marginTop: 2 },
+  collectionFooterFull: { marginTop: 12 },
+  collectionCardCompact: { height: 148, padding: 14 },
+  collectionIconCompact: { width: 32, height: 32, borderRadius: 10 },
+  collectionNameCompact: { fontSize: 24 },
+  collectionTaglineCompact: { fontSize: 10.5, marginTop: 1 },
+  collectionFooterCompact: { marginTop: 9 },
   collectionGlow: { position: 'absolute', right: -40, top: -60, width: 190, height: 190, borderRadius: 95, backgroundColor: 'rgba(255,255,255,0.10)' },
   ringLarge: { position: 'absolute', right: -34, bottom: -60, width: 190, height: 190, borderRadius: 95, borderWidth: 1, borderColor: 'rgba(255,255,255,0.18)' },
   ringSmall: { position: 'absolute', right: 14, bottom: -26, width: 110, height: 110, borderRadius: 55, borderWidth: 1, borderColor: 'rgba(255,255,255,0.14)' },
@@ -141,7 +151,7 @@ const styles = StyleSheet.create({
   collectionIcon: { width: 38, height: 38, borderRadius: 12, backgroundColor: colors.gold, alignItems: 'center', justifyContent: 'center' },
   collectionIndex: { borderWidth: 1, borderColor: 'rgba(255,255,255,0.28)', borderRadius: radii.pill, paddingHorizontal: 9, paddingVertical: 4 },
   collectionIndexText: { fontFamily: 'Inter_700Bold', fontSize: 9.5, letterSpacing: 1.2, color: 'rgba(255,255,255,0.86)' },
-  collectionName: { fontFamily: 'DMSerifDisplay_400Regular', fontSize: 31, letterSpacing: -0.6, color: colors.white },
+  collectionName: { fontFamily: 'Inter_700Bold', fontSize: 31, letterSpacing: -0.6, color: colors.white },
   collectionTagline: { fontFamily: 'Inter_400Regular', fontSize: 11.5, color: 'rgba(255,255,255,0.72)', marginTop: 2 },
   collectionFooter: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: spacing.md },
   collectionCount: { fontFamily: 'Inter_500Medium', fontSize: 10.5, letterSpacing: 0.2, color: 'rgba(255,255,255,0.62)' },
@@ -153,7 +163,7 @@ const styles = StyleSheet.create({
   templateCategory: { fontFamily: 'Inter_600SemiBold', fontSize: 10, letterSpacing: 0.8, textTransform: 'uppercase', color: colors.muted },
   premiumPill: { flexDirection: 'row', alignItems: 'center', gap: 3, backgroundColor: colors.goldTint, borderRadius: radii.pill, paddingHorizontal: 7, paddingVertical: 3, marginLeft: 'auto' },
   premiumText: { fontFamily: 'Inter_700Bold', fontSize: 8.5, color: colors.warning, letterSpacing: 0.3 },
-  templateTitle: { fontFamily: 'DMSerifDisplay_400Regular', fontSize: 20, lineHeight: 25, letterSpacing: -0.3, color: colors.ink, marginTop: 9 },
+  templateTitle: { fontFamily: 'Inter_700Bold', fontSize: 20, lineHeight: 25, letterSpacing: -0.3, color: colors.ink, marginTop: 9 },
   templateSubtitle: { fontFamily: 'Inter_400Regular', fontSize: 12, color: colors.muted, marginTop: 5 },
   templateFooter: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: spacing.md, paddingTop: spacing.md, borderTopWidth: 1, borderTopColor: colors.line },
   templateCollection: { fontFamily: 'Inter_600SemiBold', fontSize: 10.5 },
@@ -171,7 +181,7 @@ const styles = StyleSheet.create({
   miniTemplate: { borderRadius: radii.lg, padding: spacing.md + 2, minHeight: 146, borderWidth: 1, borderColor: 'rgba(246,185,0,0.18)' },
   miniBadge: { alignSelf: 'flex-start', borderRadius: radii.pill, paddingHorizontal: 7, paddingVertical: 3 },
   miniCategory: { fontFamily: 'Inter_600SemiBold', fontSize: 8.5, letterSpacing: 0.8, textTransform: 'uppercase', color: colors.purple },
-  miniTitle: { fontFamily: 'DMSerifDisplay_400Regular', fontSize: 17, lineHeight: 21, color: colors.ink, marginTop: 8 },
+  miniTitle: { fontFamily: 'Inter_700Bold', fontSize: 17, lineHeight: 21, color: colors.ink, marginTop: 8 },
   miniBody: { fontFamily: 'Inter_400Regular', fontSize: 10.5, lineHeight: 15, color: colors.muted, marginTop: 3 },
   miniFooter: { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 'auto', paddingTop: 8 },
   miniLink: { fontFamily: 'Inter_700Bold', fontSize: 10, color: colors.purple },

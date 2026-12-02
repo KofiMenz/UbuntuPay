@@ -81,7 +81,7 @@ iOS device builds additionally require an **Apple Developer Program** membership
 
 ### API address baked into the build
 
-`EXPO_PUBLIC_API_URL` is inlined at bundle time. The `preview` profile in `eas.json` currently targets the development LAN API (`http://192.168.1.102:4000`); update it if your machine's IP changes, or replace it with an HTTPS API for builds that must work outside the LAN. The `production` profile intentionally has no URL — set `EXPO_PUBLIC_API_URL` to the real HTTPS API before a store build. For local Expo Go runs, copy `.env.example` to `.env` and adjust it.
+`EXPO_PUBLIC_API_URL` is inlined at bundle time. Both `preview` and `production` in `eas.json` currently use the placeholder `https://api.ubuntupay.example`; replace it with the hosted HTTPS API before building. Release builds reject missing, HTTP, private-network and placeholder URLs instead of falling back to localhost. For local Expo Go runs, copy `.env.example` to `.env` and adjust it; Expo Go can also use the dev-server LAN address automatically.
 
 ### Android APK
 
@@ -90,7 +90,7 @@ cd apps/mobile
 npx eas-cli build -p android --profile preview
 ```
 
-EAS generates and stores the release keystore, builds the APK in the cloud, and returns an install link. On the phone, open the link and allow installs from the browser. The phone must be on the same network as the API when the build points at a LAN URL.
+EAS generates and stores the release keystore, builds the APK in the cloud, and returns an install link. On the phone, open the link and allow installs from the browser. The phone only needs internet access once the build points at the hosted HTTPS API.
 
 ### iOS install
 

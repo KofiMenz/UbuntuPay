@@ -21,7 +21,7 @@ export function Wordmark({ size = 27, light = true, goldPay = true }: { size?: n
     <View style={{ flexDirection: 'row', alignItems: 'baseline' }}>
       <Text
         style={{
-          fontFamily: 'DMSerifDisplay_400Regular',
+          fontFamily: 'Inter_700Bold',
           fontSize: size,
           letterSpacing: -0.8,
           color: light ? colors.white : colors.purple,
@@ -31,7 +31,7 @@ export function Wordmark({ size = 27, light = true, goldPay = true }: { size?: n
       </Text>
       <Text
         style={{
-          fontFamily: 'DMSerifDisplay_400Regular',
+          fontFamily: 'Inter_700Bold',
           fontSize: size,
           letterSpacing: -0.8,
           color: goldPay ? colors.gold : light ? colors.white : colors.purple,

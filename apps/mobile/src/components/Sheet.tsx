@@ -85,7 +85,7 @@ const styles = StyleSheet.create({
   },
   handle: { width: 42, height: 4.5, borderRadius: 3, backgroundColor: 'rgba(23,13,39,0.18)', alignSelf: 'center', marginTop: 10, marginBottom: 6 },
   header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: spacing.xl, paddingTop: spacing.sm, paddingBottom: spacing.md },
-  title: { fontFamily: 'DMSerifDisplay_400Regular', fontSize: 23, color: colors.ink, letterSpacing: -0.4 },
+  title: { fontFamily: 'Inter_700Bold', fontSize: 23, color: colors.ink, letterSpacing: -0.4 },
   subtitle: { fontFamily: 'Inter_400Regular', fontSize: 12.5, color: colors.muted, marginTop: 3 },
   close: { width: 36, height: 36, borderRadius: 18, backgroundColor: colors.surface, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.line, marginLeft: 10 },
   footer: { paddingHorizontal: spacing.xl, paddingTop: spacing.sm, paddingBottom: 6 },
