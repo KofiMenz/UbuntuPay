@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -28,6 +29,7 @@ export default function CheckoutSimulation() {
   const network = NETWORKS.find((item) => item.code === transaction?.channel) ?? NETWORKS[0];
 
   const press = (key: string) => {
+    void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => undefined);
     if (key === 'back') {
       setPin((current) => current.slice(0, -1));
       return;

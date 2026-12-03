@@ -1,5 +1,6 @@
 import { Ionicons } from '@expo/vector-icons';
 import { BottomTabBarProps } from 'expo-router/js-tabs';
+import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React from 'react';
@@ -26,7 +27,10 @@ export function UbuntuTabBar({ state, emitter, navigateToTab }: BottomTabBarProp
     const focused = state.index === index;
     const onPress = () => {
       const event = emitter.emit({ type: 'tabPress', target: route.key, canPreventDefault: true });
-      if (!focused && !event.defaultPrevented) navigateToTab(route.key);
+      if (!focused && !event.defaultPrevented) {
+        void Haptics.selectionAsync().catch(() => undefined);
+        navigateToTab(route.key);
+      }
     };
     return (
       <Pressable
@@ -50,7 +54,10 @@ export function UbuntuTabBar({ state, emitter, navigateToTab }: BottomTabBarProp
         {routes.slice(0, 2).map(renderTab)}
         <View style={styles.sendSlot}>
           <Pressable
-            onPress={() => router.push('/templates?mode=send')}
+            onPress={() => {
+              void Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => undefined);
+              router.push('/templates?mode=send');
+            }}
             accessibilityRole="button"
             accessibilityLabel="Create a message"
             style={styles.sendPress}

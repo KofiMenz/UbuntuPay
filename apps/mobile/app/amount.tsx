@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import React, { useState } from 'react';
@@ -20,6 +21,7 @@ export default function Amount() {
   const quote = pesewas > 0 ? computeQuote(pesewas) : null;
 
   const setAmount = (value: number) => {
+    void Haptics.selectionAsync().catch(() => undefined);
     setText(String(value / 100));
     updateDraft({ giftAmountPesewas: value });
   };

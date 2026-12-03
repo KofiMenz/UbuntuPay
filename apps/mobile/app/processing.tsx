@@ -1,4 +1,5 @@
 import { Ionicons } from '@expo/vector-icons';
+import * as Haptics from 'expo-haptics';
 import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
@@ -58,6 +59,12 @@ export default function Processing() {
   const stage = ['PAYMENT_CONFIRMED', 'PROCESSING', 'SENT', 'DELIVERED'].indexOf(status);
   const activeStage = Math.max(stage, 0);
   const delivered = status === 'DELIVERED';
+
+  useEffect(() => {
+    if (delivered) {
+      void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => undefined);
+    }
+  }, [delivered]);
 
   const steps = [
     { label: 'Payment verified server-side', hint: simulated ? 'Paystack confirmation (simulated)' : 'Paystack confirmation verified' },

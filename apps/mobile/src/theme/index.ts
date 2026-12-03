@@ -43,7 +43,7 @@ export const fonts = {
   semibold: 'Inter_600SemiBold',
   bold: 'Inter_700Bold',
   extrabold: 'Inter_800ExtraBold',
-  display: 'Inter_700Bold',
+  display: 'DMSerifDisplay_400Regular',
   displaySemi: 'Inter_600SemiBold',
 } as const;
 
